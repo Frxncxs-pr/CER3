@@ -16,7 +16,7 @@ class Categoria(models.Model):
     def __str__(self):
         return self.nombre
 
-
+#hola como estas
 class Experiencia(models.Model):
     nombre = models.CharField(max_length=150)
     descripcion = models.TextField()
