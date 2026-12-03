@@ -11,7 +11,6 @@ class CategoriaAdmin(admin.ModelAdmin):
 @admin.register(Experiencia)
 class ExperienciaAdmin(admin.ModelAdmin):
     list_display = (
-        "id",
         "nombre",
         "ubicacion",
         "fecha",
