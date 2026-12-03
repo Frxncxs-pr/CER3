@@ -43,7 +43,6 @@ class Experiencia(models.Model):
     def __str__(self):
         return f"{self.nombre} ({self.fecha})"
 
-    @property
     def cupos_disponibles(self):
         ocupados = (
             self.reservas.filter(estado=Reserva.ESTADO_CONFIRMADA).aggregate(
