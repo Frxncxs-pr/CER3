@@ -90,7 +90,7 @@ CER3/
    * **Mis Reservas:** `http://127.0.0.1:8000/mis-reservas/`
    * **Inicio de Sesión:** `http://127.0.0.1:8000/login/`
    * **Panel Administrativo:** `http://127.0.0.1:8000/admin/`
-   * **API REST:** `http://127.0.0.1:8000/api/reservas/`
+   * **API REST:** `http://127.0.0.1:8000/api/experiencias/`
 
 ---
 
