@@ -1,0 +1,14 @@
+{% extends "core/base.html" %}
+{% block title %}Mis reservas - Experiencia Chilena{% endblock %}
+{% block content %}
+<section class="container-xl py-5">
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4"><div><p class="eyebrow mb-1">Tu itinerario</p><h1 class="section-title mb-0">Mis reservas</h1></div><a href="{% url 'catalogo' %}" class="btn btn-navy"><i class="bi bi-plus-lg me-1"></i>Buscar experiencias</a></div>
+    <div class="d-flex flex-column gap-3">{% for reserva in reservas %}
+        <article class="reservation-card">
+            {% if reserva.experiencia.imagen %}<img src="{{ reserva.experiencia.imagen }}" alt="{{ reserva.experiencia.nombre }}" class="reservation-image">{% else %}<div class="reservation-placeholder"><i class="bi bi-compass"></i></div>{% endif %}
+            <div class="reservation-info flex-grow-1"><div class="d-flex flex-wrap gap-2 mb-1"><span class="badge badge-category">{{ reserva.experiencia.categoria.nombre }}</span><span class="badge text-bg-light">{{ reserva.get_estado_display }}</span></div><h2 class="h4 mb-1">{{ reserva.experiencia.nombre }}</h2><p class="text-muted-brand mb-2"><i class="bi bi-geo-alt me-1"></i>{{ reserva.experiencia.ciudad }}, {{ reserva.experiencia.region }}</p><div class="small text-muted-brand"><span class="me-3"><i class="bi bi-calendar3 me-1"></i>{{ reserva.fecha|date:"j M Y" }}</span><span><i class="bi bi-people me-1"></i>{{ reserva.personas }} personas</span></div><p class="small mt-2 mb-0">Código: <strong>{{ reserva.codigo }}</strong></p></div>
+            <div class="reservation-actions"><a href="{% url 'detalle_experiencia' reserva.experiencia.id %}" class="btn btn-outline-brand">Ver ficha</a>{% if reserva.estado != 'cancelada' %}<form method="post" action="{% url 'cancelar_reserva' reserva.id %}">{% csrf_token %}<button type="submit" class="btn btn-outline-danger">Cancelar</button></form>{% else %}<span class="badge text-bg-secondary">Cancelada</span>{% endif %}</div>
+        </article>
+    {% empty %}<div class="empty-state"><i class="bi bi-calendar2-check"></i><h2>Aún no tienes reservas</h2><p>Cuando reserves una experiencia, aparecerá en esta lista.</p><a href="{% url 'catalogo' %}" class="btn btn-brand">Explorar catálogo</a></div>{% endfor %}</div>
+</section>
+{% endblock %}

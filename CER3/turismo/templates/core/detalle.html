@@ -1,0 +1,23 @@
+{% extends "core/base.html" %}
+{% block title %}{% if experiencia %}{{ experiencia.nombre }}{% else %}Experiencia{% endif %} - Experiencia Chilena{% endblock %}
+{% block content %}
+<section class="container-xl py-4 py-lg-5">
+{% if experiencia %}
+    <a href="{% url 'catalogo' %}" class="text-brand text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Volver al catálogo</a>
+    <div class="row g-4 mt-1"><div class="col-12 col-lg-8">
+        {% if experiencia.imagen %}<img src="{{ experiencia.imagen }}" alt="{{ experiencia.nombre }}" class="detail-image shadow-sm">{% else %}<div class="detail-placeholder"><i class="bi bi-compass"></i></div>{% endif %}
+        <div class="d-flex gap-2 mt-4"><span class="badge badge-category">{{ experiencia.categoria.nombre }}</span><span class="badge {% if experiencia.estado == 'Agotada' %}text-bg-secondary{% else %}text-bg-success{% endif %}">{{ experiencia.estado }}</span></div>
+        <h1 class="display-title text-brand mt-2">{{ experiencia.nombre }}</h1><p class="lead text-muted-brand"><i class="bi bi-geo-alt me-1"></i>{{ experiencia.ciudad }}, {{ experiencia.region }} · {{ experiencia.macrozona }}</p>
+        <div class="row g-3 my-3"><div class="col-6 col-md-4"><div class="detail-fact"><span>Fecha</span><strong>{{ experiencia.fecha|date:"j M Y" }}</strong></div></div><div class="col-6 col-md-4"><div class="detail-fact"><span>Duración</span><strong>{{ experiencia.duracion }}</strong></div></div><div class="col-12 col-md-4"><div class="detail-fact"><span>Cupos</span><strong>{{ experiencia.cupos_disponibles }} disponibles</strong></div></div></div>
+        <section class="content-panel mt-4"><h2 class="h3 text-brand">Sobre esta experiencia</h2><p class="mb-0">{{ experiencia.descripcion }}</p></section>
+        <section class="content-panel mt-4"><p class="eyebrow mb-1">Condiciones del día</p><h2 class="h4 text-brand">Pronóstico</h2>{% if pronostico %}<div class="row g-3"><div class="col-6 col-md-3"><div class="detail-fact"><span>Temperatura</span><strong>{{ pronostico.temperatura }} °C</strong></div></div><div class="col-6 col-md-3"><div class="detail-fact"><span>Viento</span><strong>{{ pronostico.viento }} km/h</strong></div></div><div class="col-6 col-md-3"><div class="detail-fact"><span>Precipitación</span><strong>{{ pronostico.precipitacion }}%</strong></div></div><div class="col-6 col-md-3"><div class="detail-fact"><span>Actualizado</span><strong>{{ pronostico.actualizado }}</strong></div></div></div>{% else %}<p class="text-muted-brand mb-0">El pronóstico aparecerá al conectar el servicio meteorológico.</p>{% endif %}</section>
+    </div><aside class="col-12 col-lg-4"><div class="booking-card sticky-lg-top"><p class="eyebrow mb-1">Reserva tu lugar</p><h2 class="h3 text-brand">Desde CLP {{ experiencia.precio }}</h2><p class="text-muted-brand">{{ experiencia.cupos_disponibles }} cupos disponibles</p>
+        {% if request.user.is_authenticated %}<form method="post" action="{% url 'crear_reserva' experiencia.id %}">{% csrf_token %}
+            <div class="mb-3"><label for="fecha-salida" class="form-label">Fecha de salida</label><select id="fecha-salida" name="fecha" class="form-select" required>{% for fecha in fechas_disponibles %}<option value="{{ fecha.id }}">{{ fecha.etiqueta }}</option>{% empty %}<option value="">No hay fechas con cupos</option>{% endfor %}</select></div>
+            <div class="mb-3"><label for="participantes" class="form-label">Personas</label><input id="participantes" name="participantes" type="number" min="1" max="6" value="1" class="form-control" required></div><button type="submit" class="btn btn-brand btn-lg w-100" {% if not fechas_disponibles %}disabled{% endif %}>Solicitar reserva</button>
+        </form>{% else %}<a href="{% url 'login' %}?next={% url 'detalle_experiencia' experiencia.id %}" class="btn btn-brand btn-lg w-100">Inicia sesión para reservar</a>{% endif %}
+        <p class="small text-muted-brand mt-3 mb-0">La reserva se guardará al conectar la API o la base de datos.</p>
+    </div></aside></div>
+{% else %}<div class="empty-state"><i class="bi bi-compass"></i><h1>Experiencia no encontrada</h1><a href="{% url 'catalogo' %}" class="btn btn-brand">Volver al catálogo</a></div>{% endif %}
+</section>
+{% endblock %}

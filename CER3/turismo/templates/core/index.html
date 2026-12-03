@@ -1,172 +1,28 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Título de la página — Carcasa</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant:ital,wght@0,600;0,700;1,700&family=PT+Sans:wght@400;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../static/core/styles.css">
-</head>
-<body class="d-flex flex-column min-vh-100">
-
-  <header class="ec-header">
-    <nav class="navbar navbar-expand-md navbar-dark pt-3 pb-2" aria-label="Navegación principal">
-      <div class="container-xl px-3 px-sm-4 px-lg-5">
-        <a class="navbar-brand d-flex align-items-center gap-3 py-0 text-decoration-none" href="inicio.html">
-          <div style="width: 48px; height: 56px;" class="flex-shrink-0" aria-hidden="true">
-            <svg viewBox="0 0 80 96" class="w-100 h-100">
-              <rect x="4" y="4" width="72" height="88" rx="4" fill="#8BB7D6" stroke="#8BB7D6" stroke-width="5" stroke-dasharray="3 4" stroke-linecap="round"></rect>
-              <rect x="10" y="10" width="60" height="76" rx="2" fill="#F0C265"></rect>
-              <path d="M10 86 L10 56 L26 36 L38 50 L54 28 L70 52 L70 86 Z" fill="#1B365D"></path>
-              <path d="M26 36 L33 45 L28 47 L22 44 Z" fill="#E6F0F8"></path>
-              <path d="M54 28 L61 40 L53 42 L48 38 Z" fill="#E6F0F8"></path>
-              <path d="M10 72 Q35 64 70 76 L70 86 L10 86 Z" fill="#4E83A8"></path>
-              <path d="M24 22 Q36 16 42 21 Q48 16 58 20 Q47 23 42 27 Q37 23 24 22 Z" fill="#1B2432"></path>
-            </svg>
-          </div>
-          <span class="font-brand ec-brand-title text-truncate">Nombre del Sitio</span>
-        </a>
-
-        <div class="d-flex align-items-center gap-2 gap-sm-3 order-md-3">
-          <a href="login.html" class="btn btn-ec-login d-none d-sm-inline-flex align-items-center text-decoration-none">
-            Acción sesión
-          </a>
-          <a href="catalogo.html" class="btn text-white rounded-circle p-2 d-inline-flex align-items-center justify-content-center" aria-label="Buscar">
-            <i class="bi bi-search fs-5" aria-hidden="true"></i>
-          </a>
-          <button class="navbar-toggler border-0 px-2" type="button" data-bs-toggle="collapse" data-bs-target="#navPrincipal" aria-controls="navPrincipal" aria-expanded="false" aria-label="Alternar navegación">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-        </div>
-
-        <div class="collapse navbar-collapse order-md-2 mt-3 mt-md-0" id="navPrincipal">
-          <ul class="navbar-nav mx-md-auto align-items-md-center">
-            <li class="nav-item"><a class="nav-link ec-nav-link active" aria-current="page" href="inicio.html">Enlace 1</a></li>
-            <li class="nav-item d-none d-md-flex align-items-center" aria-hidden="true"><span class="ec-nav-divider"></span></li>
-            <li class="nav-item"><a class="nav-link ec-nav-link" href="catalogo.html">Enlace 2</a></li>
-            <li class="nav-item d-none d-md-flex align-items-center" aria-hidden="true"><span class="ec-nav-divider"></span></li>
-            <li class="nav-item"><a class="nav-link ec-nav-link" href="detalle.html">Enlace 3</a></li>
-            <li class="nav-item d-none d-md-flex align-items-center" aria-hidden="true"><span class="ec-nav-divider"></span></li>
-            <li class="nav-item"><a class="nav-link ec-nav-link" href="mis_reservas.html">Enlace 4</a></li>
-            <li class="nav-item d-sm-none mt-2">
-              <a class="btn btn-ec-login w-100 text-decoration-none" href="login.html">Acción sesión</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-
-    <div class="w-100 overflow-hidden" style="line-height: 0;" aria-hidden="true">
-      <svg viewBox="0 0 1440 48" preserveAspectRatio="none" class="d-block w-100" style="height: 28px;">
-        <path d="M0,18 C340,56 960,-10 1440,14 L1440,48 L0,48 Z" fill="#F6EFE2"></path>
-      </svg>
+{% extends "core/base.html" %}
+{% block title %}Inicio - Experiencia Chilena{% endblock %}
+{% block content %}
+<section class="container-xl py-4 py-lg-5"><div class="hero-section rounded-4 shadow-sm">
+    <div class="hero-content"><span class="badge text-bg-light mb-3">Chile te espera</span>
+        <h1 class="display-title">Vive Chile desde otra perspectiva</h1>
+        <p class="lead mb-4">Explora paisajes, cultura y experiencias creadas por quienes mejor conocen cada rincón.</p>
+        <a href="{% url 'catalogo' %}" class="btn btn-brand btn-lg">Explorar experiencias <i class="bi bi-arrow-right ms-1"></i></a>
+        <a href="{% url 'catalogo' %}" class="btn btn-light btn-lg ms-1">Ver catálogo</a>
+    </div><div class="hero-decoration" aria-hidden="true"><i class="bi bi-compass"></i></div>
+</div></section>
+<section class="container-xl pb-5">
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-end gap-3 mb-4">
+        <div><p class="eyebrow mb-1">Descubre algo nuevo</p><h2 class="section-title mb-1">Próximas experiencias</h2><p class="text-muted-brand mb-0">Ideas para tu siguiente aventura en Chile.</p></div>
+        <a href="{% url 'catalogo' %}" class="btn btn-navy">Ver catálogo <i class="bi bi-grid ms-1"></i></a>
     </div>
-  </header>
-
-  <main class="flex-grow-1">
-    <section class="container-xl px-3 px-sm-4 px-lg-5 pt-4 pb-3">
-      <div class="ec-hero d-flex align-items-center shadow-sm">
-        <img src="" alt="" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" data-slot="hero-img">
-        <div class="ec-hero-overlay" aria-hidden="true"></div>
-        <div class="position-relative p-4 p-sm-5" style="max-width: 680px; z-index: 1;">
-          <h1 class="font-display text-white fw-bold mb-3" style="font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.15;">
-            Título principal de la portada
-          </h1>
-          <p class="text-white mb-4" style="opacity: 0.9;">
-            Texto descriptivo de introducción para que el equipo redacte el contenido del bloque principal.
-          </p>
-          <div class="d-flex flex-wrap gap-3">
-            <a href="catalogo.html" class="btn btn-ec-primary d-inline-flex align-items-center gap-2 text-decoration-none">
-              <span>Botón principal</span>
-              <i class="bi bi-arrow-right" aria-hidden="true"></i>
-            </a>
-            <a href="#seccion-tarjetas" class="btn btn-light fw-bold text-decoration-none" style="border-radius: 8px; padding: 0.7rem 1.25rem;">
-              Botón secundario
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="seccion-tarjetas" class="container-xl px-3 px-sm-4 px-lg-5 py-4">
-      <div class="d-flex flex-column flex-sm-row align-items-sm-end justify-content-between gap-3 mb-4">
-        <div>
-          <h2 class="font-headline fw-bold mb-1" style="font-size: clamp(1.75rem, 3vw, 2.25rem); color: var(--ec-maroon);">
-            Título de sección de tarjetas
-          </h2>
-          <p class="mb-0 small" style="color: var(--ec-text-muted);">
-            Subtítulo o descripción breve de esta sección.
-          </p>
-        </div>
-        <a href="catalogo.html" class="btn btn-ec-navy d-inline-flex align-items-center gap-2 align-self-start align-self-sm-auto text-decoration-none">
-          <span>Ver todo</span>
-          <i class="bi bi-grid" aria-hidden="true"></i>
-        </a>
-      </div>
-
-      <div class="row g-4" data-api-list="inicio-items">
-        <div class="col-12 col-md-6 col-lg-4 d-flex">
-          <article class="ec-card shadow-sm d-flex flex-column justify-content-between w-100" data-api-card>
-            <div>
-              <div class="ec-card-media">
-                <img src="" alt="" class="w-100 h-100 object-fit-cover" data-field="imagen">
-                <div class="ec-card-scrim" aria-hidden="true"></div>
-                <h3 class="position-absolute top-0 start-0 end-0 p-3 mb-0 text-white fw-bold fs-5" style="z-index: 1;" data-field="titulo">
-                  Título del ítem
-                </h3>
-                <div class="position-absolute bottom-0 start-0 end-0 p-3 d-flex align-items-end justify-content-between gap-2" style="z-index: 1;">
-                  <div class="text-white small">
-                    <div class="fw-bold" data-field="ubicacion_principal">Dato ubicación 1</div>
-                    <div data-field="ubicacion_secundaria">Dato ubicación 2</div>
-                  </div>
-                  <span class="badge rounded-pill text-bg-secondary px-3 py-2" data-field="estado">Estado</span>
-                </div>
-              </div>
-
-              <div class="mt-3 px-1 d-flex align-items-center justify-content-between gap-2">
-                <div>
-                  <div class="small" data-field="fecha">Fecha / Dato</div>
-                  <div class="fw-bold fs-5" data-field="precio">Valor / Precio</div>
-                </div>
-                <div class="ec-slot-box text-end">
-                  <div class="small fw-bold" style="color: var(--ec-text-muted);" data-field="etiqueta_extra">Dato extra</div>
-                  <div class="font-mono-slot small d-flex align-items-center justify-content-end gap-1" data-field="metrica">
-                    <span>Métrica A · Métrica B</span>
-                    <i class="bi bi-info-circle" aria-hidden="true"></i>
-                  </div>
-                  <div class="small" style="color: var(--ec-text-muted);" data-field="detalle_extra">Detalle adicional</div>
-                </div>
-              </div>
+    <div class="row g-4">{% for experiencia in experiencias_proximas %}
+        <div class="col-12 col-md-6 col-xl-4"><article class="card card-experiencia h-100">
+            {% if experiencia.imagen %}<img src="{{ experiencia.imagen }}" class="card-img-top experience-image" alt="{{ experiencia.nombre }}">{% else %}<div class="experience-placeholder"><i class="bi bi-image"></i></div>{% endif %}
+            <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between gap-2 mb-2"><span class="badge badge-category">{{ experiencia.categoria.nombre }}</span><span class="small text-muted-brand">{{ experiencia.fecha|date:"j M Y" }}</span></div>
+                <h3 class="h4 card-title">{{ experiencia.nombre }}</h3><p class="text-muted-brand"><i class="bi bi-geo-alt me-1"></i>{{ experiencia.ciudad }}, {{ experiencia.region }}</p>
+                <div class="mt-auto d-flex justify-content-between align-items-end border-top pt-3"><div><span class="small text-muted-brand d-block">Desde</span><strong class="price">CLP {{ experiencia.precio }}</strong></div><a href="{% url 'detalle_experiencia' experiencia.id %}" class="btn btn-brand">Ver detalles</a></div>
             </div>
-
-            <div class="border-top pt-2 mt-3 text-center" style="border-color: var(--ec-border) !important;">
-              <a href="detalle.html" class="fw-bold small text-decoration-none" style="color: var(--ec-maroon);" data-field="enlace">
-                Enlace de acción
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="ec-footer py-4 mt-5">
-    <div class="container-xl px-3 px-sm-4 px-lg-5 d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-3">
-      <div>
-        <p class="font-headline fw-bold fs-5 mb-1" style="color: var(--ec-maroon);">Nombre del Sitio</p>
-        <p class="mb-0 small" style="color: var(--ec-text-muted);">Texto de pie de página editable por el equipo.</p>
-      </div>
-      <div class="d-flex flex-wrap gap-4 small fw-bold">
-        <a href="inicio.html" class="text-decoration-none" style="color: var(--ec-text-muted);">Enlace 1</a>
-        <a href="catalogo.html" class="text-decoration-none" style="color: var(--ec-text-muted);">Enlace 2</a>
-        <a href="mis_reservas.html" class="text-decoration-none" style="color: var(--ec-text-muted);">Enlace 3</a>
-        <a href="login.html" class="text-decoration-none" style="color: var(--ec-text-muted);">Enlace 4</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+        </article></div>
+    {% empty %}<div class="col-12"><div class="empty-state"><i class="bi bi-compass"></i><h3>Aún no hay experiencias publicadas</h3><p class="mb-0">Carga los datos de ejemplo o agrega experiencias desde el panel de administración.</p><a href="{% url 'catalogo' %}" class="btn btn-brand mt-3">Ver catálogo</a></div></div>{% endfor %}</div>
+</section>
+{% endblock %}

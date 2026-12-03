@@ -1,0 +1,31 @@
+{% extends "core/base.html" %}
+{% block title %}Catálogo - Experiencia Chilena{% endblock %}
+{% block content %}
+<section class="container-xl py-5">
+    <div class="row align-items-end g-3 mb-4"><div class="col"><p class="eyebrow mb-1">Encuentra tu próxima salida</p><h1 class="section-title mb-0">Catálogo de experiencias</h1></div><div class="col-auto text-muted-brand">{{ experiencias|length }} experiencias</div></div>
+    <form method="get" action="{% url 'catalogo' %}" class="filter-panel mb-4"><div class="row g-3 align-items-end">
+        <div class="col-12 col-lg-4"><label for="filtro-busqueda" class="form-label">Buscar</label><input id="filtro-busqueda" name="q" type="search" value="{{ request.GET.q }}" placeholder="Ej. trekking, Moai..." class="form-control"></div>
+        <div class="col-6 col-lg-2"><label for="filtro-categoria" class="form-label">Categoría</label><select id="filtro-categoria" name="categoria" class="form-select"><option value="">Todas</option>{% for categoria in categorias %}<option value="{{ categoria }}" {% if request.GET.categoria == categoria %}selected{% endif %}>{{ categoria }}</option>{% endfor %}</select></div>
+        <div class="col-6 col-lg-2"><label for="filtro-region" class="form-label">Región</label><select id="filtro-region" name="region" class="form-select"><option value="">Todas</option>{% for region in regiones %}<option value="{{ region }}" {% if request.GET.region == region %}selected{% endif %}>{{ region }}</option>{% endfor %}</select></div>
+        <div class="col-6 col-lg-2"><label for="filtro-macrozona" class="form-label">Macrozona</label><select id="filtro-macrozona" name="macrozona" class="form-select"><option value="">Todas</option>{% for macrozona in macrozonas %}<option value="{{ macrozona }}" {% if request.GET.macrozona == macrozona %}selected{% endif %}>{{ macrozona }}</option>{% endfor %}</select></div>
+        <div class="col-6 col-lg-2"><button type="submit" class="btn btn-navy w-100">Filtrar <i class="bi bi-funnel ms-1"></i></button><a href="{% url 'catalogo' %}" class="btn btn-link text-brand w-100 mt-1">Limpiar</a></div>
+    </div></form>
+    <div class="row g-4">
+        <section class="col-12 col-lg-8" aria-label="Resultados del catálogo"><div class="row g-4">
+            {% for experiencia in experiencias %}<div class="col-12 col-md-6"><article class="card card-experiencia h-100">
+                {% if experiencia.imagen %}<img src="{{ experiencia.imagen }}" class="card-img-top experience-image" alt="{{ experiencia.nombre }}">{% else %}<div class="experience-placeholder"><i class="bi bi-image"></i></div>{% endif %}
+                <div class="card-body d-flex flex-column"><div class="d-flex justify-content-between gap-2 mb-2"><span class="badge badge-category">{{ experiencia.categoria.nombre }}</span><span class="badge {% if experiencia.estado == 'Agotada' %}text-bg-secondary{% else %}text-bg-success{% endif %}">{{ experiencia.estado }}</span></div>
+                    <h2 class="h4 card-title">{{ experiencia.nombre }}</h2><p class="text-muted-brand"><i class="bi bi-geo-alt me-1"></i>{{ experiencia.ciudad }}, {{ experiencia.region }}</p>
+                    <div class="small text-muted-brand mb-3"><span><i class="bi bi-calendar3 me-1"></i>{{ experiencia.fecha|date:"j M Y" }}</span><span class="ms-3"><i class="bi bi-clock me-1"></i>{{ experiencia.duracion }}</span></div>
+                    <div class="mt-auto d-flex justify-content-between align-items-end border-top pt-3"><strong class="price">CLP {{ experiencia.precio }}</strong><a href="{% url 'detalle_experiencia' experiencia.id %}" class="btn btn-brand">Ver detalles</a></div>
+                </div>
+            </article></div>
+            {% empty %}<div class="col-12"><div class="empty-state"><i class="bi bi-search"></i><h2>No hay experiencias para estos filtros</h2><p class="mb-0">Prueba con otros criterios o limpia la búsqueda.</p></div></div>{% endfor %}
+        </div></section>
+        <aside class="col-12 col-lg-4"><div class="map-panel"><p class="eyebrow mb-1">Planifica tu ruta</p><h2 class="h4">Explora por macrozona</h2><p class="text-muted-brand">Selecciona una zona para filtrar el catálogo.</p>
+            <div class="d-flex flex-wrap gap-2">{% for macrozona in macrozonas %}<a href="{% url 'catalogo' %}?macrozona={{ macrozona|urlencode }}" class="btn btn-outline-brand btn-sm">{{ macrozona }}</a>{% empty %}<span class="text-muted-brand">Las zonas aparecerán al cargar los datos.</span>{% endfor %}</div>
+            <div class="map-illustration mt-4" aria-hidden="true"><i class="bi bi-geo-alt-fill"></i><span>Chile</span></div>
+        </div></aside>
+    </div>
+</section>
+{% endblock %}
