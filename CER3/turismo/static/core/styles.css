@@ -1,0 +1,72 @@
+:root {
+    --brand-maroon: #520C10;
+    --brand-maroon-hover: #6E2327;
+    --brand-cream: #F6EFE2;
+    --brand-navy: #1B2432;
+    --brand-surface: #FFFFFF;
+    --brand-surface-soft: #FAF3E6;
+    --brand-border: #D6CFC2;
+    --brand-text: #1E1B14;
+    --brand-muted: #554241;
+}
+html, body { min-height: 100%; background: var(--brand-cream); color: var(--brand-text); font-family: "PT Sans", sans-serif; }
+.bg-custom-main { background: var(--brand-cream); }
+.bg-custom-dark { background: var(--brand-maroon); }
+.brand-name { color: #fff; font: 400 2rem/1.1 "Alex Brush", cursive; }
+.brand-name:hover { color: #fff; }
+.navbar .nav-link { color: rgba(255,255,255,.9); font-weight: 700; }
+.navbar .nav-link:hover, .navbar .nav-link.active { color: #fff; }
+.display-title, .section-title, h1, h2 { font-family: "Cormorant", Georgia, serif; font-weight: 700; }
+.display-title { font-size: clamp(2.25rem,5vw,4rem); line-height: 1.08; }
+.section-title { color: var(--brand-maroon); font-size: clamp(2rem,4vw,2.8rem); }
+.eyebrow { color: var(--brand-muted); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.text-brand { color: var(--brand-maroon)!important; }
+.text-muted-brand { color: var(--brand-muted); }
+.btn-brand { background: var(--brand-maroon); border-color: var(--brand-maroon); color: #fff; font-weight: 700; }
+.btn-brand:hover, .btn-brand:focus { background: var(--brand-maroon-hover); border-color: var(--brand-maroon-hover); color: #fff; }
+.btn-navy { background: var(--brand-navy); border-color: var(--brand-navy); color: #fff; font-weight: 700; }
+.btn-navy:hover { background: var(--brand-maroon); border-color: var(--brand-maroon); color: #fff; }
+.btn-outline-brand { border-color: var(--brand-border); color: var(--brand-maroon); font-weight: 700; }
+.btn-outline-brand:hover { background: var(--brand-maroon); border-color: var(--brand-maroon); color: #fff; }
+.hero-section { position: relative; display: flex; min-height: 420px; align-items: center; overflow: hidden; padding: clamp(2rem,7vw,5rem); background: radial-gradient(circle at 85% 30%,rgba(229,217,182,.55),transparent 22%),linear-gradient(115deg,#1B2432,#263d50 55%,#4E83A8); color: #fff; }
+.hero-content { position: relative; z-index: 1; max-width: 680px; }
+.hero-section .display-title { color: #fff; }
+.hero-decoration { position: absolute; right: 6%; bottom: -16%; color: rgba(255,255,255,.12); font-size: clamp(12rem,35vw,28rem); line-height: 1; }
+.card-experiencia { overflow: hidden; border: 1px solid var(--brand-border); border-radius: 16px; background: #fff; box-shadow: 0 5px 16px rgba(27,36,50,.07); transition: transform .15s ease,box-shadow .15s ease; }
+.card-experiencia:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(27,36,50,.13); }
+.experience-image,.experience-placeholder { display: flex; width: 100%; height: 210px; align-items: center; justify-content: center; object-fit: cover; }
+.experience-placeholder,.detail-placeholder,.reservation-placeholder { background: linear-gradient(135deg,#1B2432,#4E83A8); color: rgba(255,255,255,.75); font-size: 3rem; }
+.badge-category { background: #E8E2D5; color: var(--brand-maroon); font-weight: 700; }
+.price { color: var(--brand-maroon); font-size: 1.15rem; }
+.filter-panel,.map-panel,.content-panel,.booking-card,.login-card,.detail-fact,.empty-state { border: 1px solid var(--brand-border); border-radius: 16px; background: #fff; box-shadow: 0 4px 14px rgba(27,36,50,.05); }
+.filter-panel { padding: 1.25rem; background: var(--brand-surface-soft); }
+.filter-panel .form-label { font-weight: 700; }
+.map-panel,.content-panel,.booking-card { padding: 1.5rem; }
+.map-illustration { display: flex; min-height: 180px; align-items: center; justify-content: center; gap: 1rem; border-radius: 14px; background: radial-gradient(ellipse at 55% 50%,rgba(229,217,182,.9),transparent 44%),linear-gradient(145deg,#d9e7eb,#eff3ec); color: var(--brand-navy); }
+.map-illustration i { font-size: 5rem; }
+.map-illustration span { font: 700 2rem "Cormorant",serif; }
+.detail-image,.detail-placeholder { display: flex; width: 100%; min-height: 320px; max-height: 520px; align-items: center; justify-content: center; border-radius: 16px; object-fit: cover; }
+.detail-placeholder { font-size: 6rem; }
+.detail-fact { display: flex; height: 100%; flex-direction: column; gap: .25rem; padding: 1rem; }
+.detail-fact span { color: var(--brand-muted); font-size: .85rem; }
+.detail-fact strong { color: var(--brand-navy); }
+.booking-card { top: 1rem; }
+.login-card { width: min(100%,500px); padding: clamp(1.5rem,5vw,2.5rem); background: var(--brand-surface-soft); }
+.login-card input { width: 100%; border: 1px solid var(--brand-border); border-radius: 8px; padding: .7rem .9rem; }
+.reservation-card { display: flex; align-items: center; gap: 1.25rem; border: 1px solid var(--brand-border); border-radius: 16px; padding: 1rem; background: #fff; box-shadow: 0 4px 14px rgba(27,36,50,.05); }
+.reservation-image,.reservation-placeholder { width: 140px; height: 110px; flex: 0 0 auto; border-radius: 12px; object-fit: cover; }
+.reservation-placeholder { display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
+.reservation-actions { display: flex; flex-direction: column; gap: .5rem; }
+.empty-state { padding: 3rem 1.5rem; text-align: center; }
+.empty-state>i { display: block; margin-bottom: .75rem; color: #4E83A8; font-size: 2.5rem; }
+.empty-state h1,.empty-state h2,.empty-state h3 { color: var(--brand-maroon); }
+.site-footer { padding: 1.5rem 0; background: var(--brand-surface-soft); border-top: 1px solid var(--brand-border); color: var(--brand-muted); }
+.site-footer a { color: var(--brand-muted); text-decoration: none; }
+.site-footer a:hover { color: var(--brand-maroon); text-decoration: underline; }
+@media (max-width: 767.98px) {
+    .hero-section { min-height: 360px; }
+    .reservation-card { align-items: flex-start; flex-wrap: wrap; }
+    .reservation-info { min-width: calc(100% - 160px); }
+    .reservation-actions { width: 100%; flex-direction: row; }
+    .reservation-actions>* { flex: 1; }
+}
