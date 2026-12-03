@@ -8,7 +8,7 @@
     --brand-border: #D6CFC2;
     --brand-text: #1E1B14;
     --brand-muted: #554241;
-}
+} 
 html, body { min-height: 100%; background: var(--brand-cream); color: var(--brand-text); font-family: "PT Sans", sans-serif; }
 .bg-custom-main { background: var(--brand-cream); }
 .bg-custom-dark { background: var(--brand-maroon); }
